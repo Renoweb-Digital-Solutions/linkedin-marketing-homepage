@@ -16,7 +16,7 @@ const Section2 = () => {
                         }}
                         smartBackspace={true}
                     /> */}
-                    LinkedIn paid <br /> advertising <br /> shouldn't be  difficult and <br /> expensive
+                    LinkedIn paid <br /> advertising <br /> shouldn&rsquo;t be difficult and <br /> expensive
                 </h1>
             </div>
             <div className="bg-secondary-blue rounded-tl-3xl w-6/12 flex">
