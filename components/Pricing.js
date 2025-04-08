@@ -42,7 +42,7 @@ const Pricing = () => {
 
             <div className="my-20 py-5">
 
-                <Headings>The performance LinkedIn ads agency <br /> that moves fast & drives results</Headings>
+                <Headings classname="px-5 md:px-0">The performance LinkedIn ads agency <br /> that moves fast & drives results</Headings>
             </div>
         </div>
     )

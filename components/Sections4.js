@@ -14,9 +14,9 @@ const Circles = ({ heading, desc }) => {
 const Sections4 = () => {
     return (
         <div className='py-20'>
-            <Headings>Predictably scale growth on LinkedIn</Headings>
+            <Headings classname="px-5 md:px-0">Predictably scale growth on LinkedIn</Headings>
 
-            <div className="flex flex-row mt-10 items-center justify-center space-x-10 py-10">
+            <div className="flex flex-col md:flex-row mt-5 md:mt-10 items-center justify-center space-y-10 md:space-x-10 py-10">
                 <Circles heading="Exact Targeting Filters" desc="Attract specific decision makers with extremely precise LinkedIn targeting." />
                 <Circles heading="Custom Lead Magnets" desc="Increase conversion rates with effective lead magnets and irresistible tripwires." />
                 <Circles heading="Automated Funnels" desc="Streamline and scale your funnel with self-service bookings and automations." />
