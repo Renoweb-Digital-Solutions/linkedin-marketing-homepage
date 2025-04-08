@@ -1,6 +1,6 @@
-const Headings = ({ children, color }) => {
+const Headings = ({ children, color, classname }) => {
     return (
-        <h1 className={`${color === "blue" ? "text-primary-blue" : "text-primary-color"} text-5xl font-extrabold text-center`}>{children}</h1>
+        <h1 className={`${color === "blue" ? "text-primary-blue" : "text-primary-color"} text-3xl md:text-5xl font-extrabold text-center ${classname}`}>{children}</h1>
     )
 }
 
