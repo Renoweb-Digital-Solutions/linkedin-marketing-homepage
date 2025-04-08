@@ -1,7 +1,8 @@
 import Hero from "@/components/Hero";
+import Pricing from "@/components/Pricing";
 import Section2 from "@/components/Section2";
 import Section3 from "@/components/Section3";
-import Image from "next/image";
+import Sections4 from "@/components/Sections4";
 
 export default function Home() {
   return (
@@ -15,6 +16,8 @@ export default function Home() {
           }}
         >
           <Section3 />
+          <Sections4 />
+          <Pricing />
         </div>
       </>
     </div>

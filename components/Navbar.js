@@ -1,7 +1,4 @@
-"use client"
-
 // import { useState } from 'react';
-import Image from 'next/image'
 // import Button from './shared/Button'
 // import { IoIosMenu, IoMdClose } from "react-icons/io";
 import Link from 'next/link';
@@ -30,7 +27,7 @@ const Navbar = () => {
                     <Link href="/case-studies">
                         <p className='cursor-pointer hover:text-[#3877F0] duration-300 ease-in'>Results</p>
                     </Link>
-                    <p className='cursor-pointer hover:text-[#3877F0] duration-300 ease-in'>Pricing</p>
+                    <p className='cursor-pointer hover:text-[#3877F0] duration-300 ease-in'><a href="#Pricing">Pricing</a></p>
                     <p className='cursor-pointer hover:text-[#3877F0] duration-300 ease-in'>Resources</p>
                 </div>
 
