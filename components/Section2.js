@@ -1,8 +1,8 @@
 const Section2 = () => {
     return (
         <div className="flex flex-col md:flex-row mt-[100px] md:mt-[200px] justify-between md:space-x-20">
-            <div className="md:self-center py-10 flex md:justify-center bg-secondary-blue md:bg-primary-color text-primary-color md:text-secondary-blue rounded-r-3xl w-11/12 md:w-auto">
-                <h1 className="ml-10 md:ml-0 text-4xl md:text-5xl lg:text-7xl font-extrabold  md:w-6/12">
+            <div className="md:self-center py-10 flex md:justify-center bg-secondary-blue md:bg-primary-color text-primary-color md:text-secondary-blue rounded-r-3xl w-11/12 md:w-auto pr-5 md:pr-0">
+                <h1 className="ml-10 md:ml-0  text-4xl md:text-5xl lg:text-7xl font-extrabold  md:w-6/12">
                     {/* <ReactTyped
                         strings={["LinkedIn paid <br /> advertising <br /> shouldn't be  difficult and <br /> expensive"]}
                         typeSpeed={50}
