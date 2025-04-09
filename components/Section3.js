@@ -24,7 +24,7 @@ const Section3 = () => {
     return (
         <>
             <div className=" flex justify-center">
-                <button className="my-7 mb-30 px-20 py-3 bg-primary-color text-primary-blue rounded-2xl text-2xl font-bold hover:bg-primary-blue hover:text-primary-color hover:cursor-pointer duration-150 ease-in">Get Started</button>
+                <button className="my-7 mb-30 px-20 py-3 bg-primary-color text-primary-blue rounded-2xl text-2xl font-bold hover:bg-primary-blue hover:text-primary-color hover:cursor-pointer duration-150 ease-in"><a href="#Pricing">Get started</a></button>
             </div>
             <Headings classname="px-5 md:px-0">How we execute high performing <br /> LinkedIn ad campaigns.</Headings>
 

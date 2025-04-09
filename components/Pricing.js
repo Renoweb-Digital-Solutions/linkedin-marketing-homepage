@@ -1,9 +1,13 @@
+"use client"
+import Link from "next/link"
 import { pricing_plans } from "./data/pricing_plans"
 import Headings from "./shared/Headings"
+import { useScroll } from "@/Context_API/ScrollContext";
 
 const Pricing = () => {
+    const { pricingRef } = useScroll();
     return (
-        <div className="py-10" id="Pricing">
+        <div className="py-10" ref={pricingRef}>
             <Headings>Pricing</Headings>
 
             <div className="mt-10 flex flex-col md:flex-row items-center justify-center gap-8">
@@ -23,6 +27,8 @@ const Pricing = () => {
                                     key={idx}
                                     className="flex items-start gap-2 text-sm text-gray-700"
                                 >
+                                    {/* /* This part of the code is rendering a feature item within a
+                                    pricing plan. */ }
                                     <span className={feature.available ? "text-blue-500" : "text-red-500"}>
                                         {feature.available ? "✔️" : "❌"}
                                     </span>
@@ -33,7 +39,7 @@ const Pricing = () => {
 
                         <div className="mt-6">
                             <button className="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 rounded-lg transition cursor-pointer">
-                                Get Started
+                                <Link href={`/plan_details/${plan.id}`}>Get Started</Link>
                             </button>
                         </div>
                     </div>

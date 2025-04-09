@@ -1,5 +1,6 @@
 export const pricing_plans = [
     {
+        id: "starter",
         name: "Starter",
         price: 999,
         features: [
@@ -17,6 +18,7 @@ export const pricing_plans = [
         ],
     },
     {
+        id: "scale",
         name: "Scale",
         price: 1200,
         features: [
@@ -34,7 +36,8 @@ export const pricing_plans = [
         ],
     },
     {
-        name: "Starter",
+        id: "enterprise",
+        name: "Enterprise",
         price: 2000,
         features: [
             { name: "Unlimited Ads", available: true },
