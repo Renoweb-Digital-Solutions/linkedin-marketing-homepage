@@ -1,3 +1,5 @@
+import Link from "next/link"
+
 const Footer = () => {
     return (
         <footer className="bg-white dark:bg-gray-900">
@@ -33,10 +35,16 @@ const Footer = () => {
                             <h2 className="mb-6 text-sm font-semibold text-gray-900 uppercase dark:text-white">Legal</h2>
                             <ul className="text-gray-500 dark:text-gray-400 font-medium">
                                 <li className="mb-4">
-                                    <a href="#" className="hover:underline">Privacy Policy</a>
+                                    <Link href="/privacy-policy" className="hover:underline">Privacy Policy</Link>
                                 </li>
-                                <li>
-                                    <a href="#" className="hover:underline">Terms &amp; Conditions</a>
+                                <li className="mb-4">
+                                    <Link href="/terms-and-conditions" className="hover:underline">Terms &amp; Conditions</Link>
+                                </li>
+                                <li className="mb-4">
+                                    <Link href="/terms-and-conditions" className="hover:underline">Cancellation &amp; Refund</Link>
+                                </li>
+                                <li className="mb-4">
+                                    <Link href="/terms-and-conditions" className="hover:underline">Shipping &amp; Delivery</Link>
                                 </li>
                             </ul>
                         </div>
