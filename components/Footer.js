@@ -13,10 +13,10 @@ const Footer = () => {
                             <h2 className="mb-6 text-sm font-semibold text-gray-900 uppercase dark:text-white">Resources</h2>
                             <ul className="text-gray-500 dark:text-gray-400 font-medium">
                                 <li className="mb-4">
-                                    <a href="https://flowbite.com/" className="hover:underline">Flowbite</a>
+                                    <Link href="/" className="hover:underline">LinkedIN Renoweb</Link>
                                 </li>
                                 <li>
-                                    <a href="https://tailwindcss.com/" className="hover:underline">Tailwind CSS</a>
+                                    <a href="https://tailwindcss.com/" className="hover:underline">Free PDFs</a>
                                 </li>
                             </ul>
                         </div>
@@ -41,10 +41,10 @@ const Footer = () => {
                                     <Link href="/terms-and-conditions" className="hover:underline">Terms &amp; Conditions</Link>
                                 </li>
                                 <li className="mb-4">
-                                    <Link href="/terms-and-conditions" className="hover:underline">Cancellation &amp; Refund</Link>
+                                    <Link href="/cancellation-and-refund" className="hover:underline">Cancellation &amp; Refund</Link>
                                 </li>
                                 <li className="mb-4">
-                                    <Link href="/terms-and-conditions" className="hover:underline">Shipping &amp; Delivery</Link>
+                                    <Link href="/shipping-and-delivery" className="hover:underline">Shipping &amp; Delivery</Link>
                                 </li>
                             </ul>
                         </div>
