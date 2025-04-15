@@ -44,7 +44,7 @@ const Navbar = () => {
                 </div>
 
                 <div className='hidden md:block my-auto'>
-                    <button className='bg-primary-blue text-[#fffbef] text-xl py-2 px-5 rounded-xl'><a href="#Pricing">Get started</a></button>
+                    <button className='bg-primary-blue text-[#fffbef] text-xl py-2 px-5 rounded-xl'><a href="#Pricing">Book your Seat</a></button>
                 </div>
             </div>
 
