@@ -19,7 +19,7 @@ export default function Bonus() {
                         <h2 className="text-2xl md:text-3xl font-bold">BONUS WORTH ₹26,000</h2>
                     </div>
                     <h3 className="text-xl md:text-2xl font-bold text-primary-blue">FREE if You Join This Masterclass</h3>
-                    <p className="mt-4 text-lg text-gray-700">These aren't fillers. These are founder-approved digital assets you can use instantly:</p>
+                    <p className="mt-4 text-lg text-gray-700">These aren&apos;t fillers. These are founder-approved digital assets you can use instantly:</p>
                 </div>
 
                 {/* Bonus Items Container */}
