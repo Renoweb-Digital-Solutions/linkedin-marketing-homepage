@@ -37,7 +37,7 @@ export default function Testimonials() {
 
                                     {/* Testimonial text */}
                                     <p className="text-[#003fb9] font-medium text-lg my-6 relative z-10">
-                                        "{testimonial.quote}"
+                                        &quot;{testimonial.quote}&quot;
                                     </p>
 
                                     {/* Divider */}
@@ -65,11 +65,11 @@ export default function Testimonials() {
                     {/* Content Container */}
                     <div className="bg-white border-2 border-[#2768e5] rounded-2xl p-8 md:p-12 shadow-lg mt-10">
                         <p className="text-lg mb-6">
-                            This masterclass isn't about content for the sake of content.
+                            This masterclass isn&apos;t about content for the sake of content.
                         </p>
 
                         <p className="text-xl mb-8">
-                            It's about <span className="font-bold text-[#003fb9]">growing your business</span> through the most <span className="font-bold text-[#003fb9]">credible founder channel</span> in the world — LinkedIn.
+                            It&apos;s about <span className="font-bold text-[#003fb9]">growing your business</span> through the most <span className="font-bold text-[#003fb9]">credible founder channel</span> in the world — LinkedIn.
                         </p>
 
                         <div className="py-6 px-4 bg-[#fffbef] rounded-xl mb-8">

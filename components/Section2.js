@@ -3,7 +3,7 @@ const Section2 = () => {
         <>
             <div className="mt-[100px] md:mt-[100px]">
 
-                <h1 className="mb-20 text-primary-blue text-3xl md:text-4xl font-bold text-center">You're a founder, not a full-time content creator.</h1>
+                <h1 className="mb-20 text-primary-blue text-3xl md:text-4xl font-bold text-center">You&apos;re a founder, not a full-time content creator.</h1>
                 <div className="flex flex-col md:flex-row  justify-between md:space-x-20">
                     <div className="md:self-center py-10 flex md:justify-center bg-secondary-blue md:bg-primary-color text-primary-color md:text-secondary-blue rounded-r-3xl w-11/12 md:w-auto pr-5 md:pr-0">
                         <h1 className="ml-10 md:ml-0  text-4xl md:text-5xl lg:text-5xl font-extrabold  md:w-6/12">
@@ -20,7 +20,7 @@ const Section2 = () => {
                         }}
                         smartBackspace={true}
                     /> */}
-                            You're juggling investor calls, team standups, <br />product sprints, customer issues — <br /> and somewhere in between, you’re told: <br /> shouldn&rsquo;t be difficult and <br />  <span className="italic">"You should post on LinkedIn."</span>
+                            You&apos;re juggling investor calls, team standups, <br />product sprints, customer issues — <br /> and somewhere in between, you&apos;re told: <br /> shouldn&rsquo;t be difficult and <br />  <span className="italic">&quot;You should post on LinkedIn.&quot;</span>
                         </h1>
                     </div>
                     <div className="bg-secondary-blue  text-secondary-blue md:rounded-tl-3xl md:text-primary-color md:w-6/12 flex md:my-0 relative">

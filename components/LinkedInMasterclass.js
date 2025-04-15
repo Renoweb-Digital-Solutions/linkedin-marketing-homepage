@@ -20,14 +20,14 @@ export default function LinkedInMasterclass() {
                 {/* Main Content Box */}
                 <div className="bg-white p-8 rounded-2xl shadow-xl border border-[#2768e5]/20">
                     <p className="text-lg mb-8">
-                        This isn't another motivational "you-got-this" session. This is a
+                        This isn&#39;t another motivational &quot;you-got-this&quot; session. This is a
                         <span className="font-bold text-[#003fb9]"> 3-Hour+ Live Tactical Masterclass </span>
                         designed
                         <span className="font-bold text-[#003fb9]"> exclusively for founders </span>
-                        — whether you're bootstrapped, pre-seed, or scaling.
+                        — whether you&apos;re bootstrapped, pre-seed, or scaling.
                     </p>
 
-                    <h4 className="text-xl font-bold text-[#003fb9] mb-6">We'll help you:</h4>
+                    <h4 className="text-xl font-bold text-[#003fb9] mb-6">We&apos;ll help you:</h4>
 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-2xl mx-auto">
                         <div className="bg-[#fffbef] p-6 rounded-xl flex items-start border border-[#2768e5]/20">
@@ -70,7 +70,7 @@ export default function LinkedInMasterclass() {
                                 </svg>
                             </div>
                             <div className="text-left">
-                                <span className="text-[#003fb9] font-medium">📈 Build a content engine you don't have to micromanage</span>
+                                <span className="text-[#003fb9] font-medium">📈 Build a content engine you don&apos;t have to micromanage</span>
                             </div>
                         </div>
                     </div>
