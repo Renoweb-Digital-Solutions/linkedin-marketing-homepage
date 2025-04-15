@@ -26,8 +26,11 @@ const Footer = () => {
                                 <li className="mb-4">
                                     <a href="https://github.com/themesberg/flowbite" className="hover:underline ">LinkedIN</a>
                                 </li>
-                                <li>
+                                <li className="mb-4">
                                     <a href="https://discord.gg/4eeurUVvTy" className="hover:underline">Facebook</a>
+                                </li>
+                                <li>
+                                    <Link href="/contact-us" className="hover:underline">Contact Us</Link>
                                 </li>
                             </ul>
                         </div>
