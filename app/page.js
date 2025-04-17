@@ -25,7 +25,7 @@ export default function Home() {
           <Section5 />
           <Bonus />
           <Testimonials />
-          <Pricing />
+          {/* <Pricing /> */}
         </div>
       </>
     </div>
