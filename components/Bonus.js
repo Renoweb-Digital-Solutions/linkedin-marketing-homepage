@@ -1,3 +1,5 @@
+import BYSButton from "./shared/BYSButton";
+
 export default function Bonus() {
     const bonusItems = [
         { title: "Foundational Frameworks for LinkedIn Personal Brand Growth", value: "₹2,000" },
@@ -59,6 +61,7 @@ export default function Bonus() {
                     </div>
                 </div>
             </div>
+            <BYSButton />
         </div>
     );
 }
