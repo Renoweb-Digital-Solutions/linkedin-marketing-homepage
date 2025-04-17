@@ -31,7 +31,7 @@ const Navbar = () => {
                     <Link href="#">
                         <p className='cursor-pointer hover:text-[#3877F0] duration-300 ease-in'>Results</p>
                     </Link>
-                    <p className='cursor-pointer hover:text-[#3877F0] duration-300 ease-in' onClick={scrollToPricing}>Pricing</p>
+                    {/* <p className='cursor-pointer hover:text-[#3877F0] duration-300 ease-in' onClick={scrollToPricing}>Pricing</p> */}
                     <p className='cursor-pointer hover:text-[#3877F0] duration-300 ease-in'>Resources</p>
                 </div>
 
@@ -57,10 +57,10 @@ const Navbar = () => {
                 <div className='flex flex-col w-full'>
                     <p className='cursor-pointer hover:text-[#3877F0] duration-300 ease-in p-4'>Services</p>
                     <p className='cursor-pointer hover:text-[#3877F0] duration-300 ease-in p-4'>Results</p>
-                    <p className='cursor-pointer hover:text-[#3877F0] duration-300 ease-in p-4'><a href="#Pricing" onClick={() => setIsMenuOpen(false)}>Pricing</a></p>
+                    {/* <p className='cursor-pointer hover:text-[#3877F0] duration-300 ease-in p-4'><a href="#Pricing" onClick={() => setIsMenuOpen(false)}>Pricing</a></p> */}
                     <p className='cursor-pointer hover:text-[#3877F0] duration-300 ease-in p-4'>Resources</p>
                     <div className='p-4'>
-                        <button className='bg-primary-blue text-[#fffbef] text-xl py-2 px-5 rounded-xl'><a href="#Pricing" onClick={() => setIsMenuOpen(false)}>Get started</a></button>
+                        <button className='bg-primary-blue text-[#fffbef] text-xl py-2 px-5 rounded-xl'><a href="#Pricing" onClick={() => setIsMenuOpen(false)}>Book your Seat</a></button>
                     </div>
                 </div>
             </div>

@@ -16,7 +16,7 @@ const Footer = () => {
                                     <Link href="/" className="hover:underline">LinkedIN Renoweb</Link>
                                 </li>
                                 <li>
-                                    <a href="https://tailwindcss.com/" className="hover:underline">Free PDFs</a>
+                                    <p className="hover:underline">Free PDFs</p>
                                 </li>
                             </ul>
                         </div>
@@ -24,10 +24,10 @@ const Footer = () => {
                             <h2 className="mb-6 text-sm font-semibold text-gray-900 uppercase dark:text-white">Follow us</h2>
                             <ul className="text-gray-500 dark:text-gray-400 font-medium">
                                 <li className="mb-4">
-                                    <a href="https://github.com/themesberg/flowbite" className="hover:underline ">LinkedIN</a>
+                                    <p className="hover:underline ">LinkedIN</p>
                                 </li>
                                 <li className="mb-4">
-                                    <a href="https://discord.gg/4eeurUVvTy" className="hover:underline">Facebook</a>
+                                    <p className="hover:underline">Facebook</p>
                                 </li>
                                 <li>
                                     <Link href="/contact-us" className="hover:underline">Contact Us</Link>
