@@ -1,4 +1,5 @@
 "use client"
+import Link from 'next/link';
 import React, { useState, useEffect, useCallback } from 'react';
 
 const BYSButton = ({ classname }) => {
@@ -47,7 +48,7 @@ const BYSButton = ({ classname }) => {
             </div>
 
             {/* Button with price information */}
-            <a href="#Pricing" className="no-underline">
+            <Link href="/booking-form" className="no-underline">
                 <button className="relative bg-gradient-to-r from-orange-500 to-red-600 text-white font-bold py-4 px-8 rounded-lg shadow-lg hover:from-orange-600 hover:to-red-700 transform hover:scale-105 transition-all duration-300">
                     <div className="absolute -top-3 -right-3 bg-yellow-400 text-red-700 text-xs font-extrabold p-1 rounded-full border-2 border-white flex items-center justify-center h-8 w-8">
                         90%
@@ -65,7 +66,7 @@ const BYSButton = ({ classname }) => {
                         </div>
                     </div>
                 </button>
-            </a>
+            </Link>
         </div>
 
     )

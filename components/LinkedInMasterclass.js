@@ -1,5 +1,3 @@
-import { PiFireSimpleFill } from "react-icons/pi";
-
 export default function LinkedInMasterclass() {
     return (
         <div className="w-full bg-[#fffbef] py-16 px-4 mt-20">
