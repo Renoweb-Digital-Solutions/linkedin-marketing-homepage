@@ -92,7 +92,7 @@ export default function PaymentSuccess() {
 
                     <div className="space-y-3">
                         <a
-                            href="https://chat.whatsapp.com/your-link"
+                            href="https://chat.whatsapp.com/GiS1Y8fURoJ2hxn0W55Uyj"
                             target="_blank"
                             rel="noopener noreferrer"
                             className="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-6 rounded-lg transition duration-300 ease-in-out flex items-center justify-center"

@@ -90,7 +90,7 @@ export const PaymentConfirmationEmail = ({
                     </Text>
 
                     <Text style={footer}>
-                        © {new Date().getFullYear()} Your Company. All rights reserved.
+                        © {new Date().getFullYear()} Renoweb. All rights reserved.
                     </Text>
                 </Container>
             </Body>

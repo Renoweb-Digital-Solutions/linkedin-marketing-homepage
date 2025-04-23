@@ -15,7 +15,7 @@ export async function POST(req,) {
         const orderAmount = parseFloat(process.env.ORDER_AMOUNT || "99.0");
         // Configure order request
         const request = {
-            "order_amount": 1.00,
+            "order_amount": orderAmount,
             "order_currency": "INR",
             "order_id": order_id,
             customer_details: {

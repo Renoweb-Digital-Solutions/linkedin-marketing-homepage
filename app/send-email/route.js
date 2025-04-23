@@ -54,7 +54,7 @@ export async function POST(req) {
                 orderId: orderId || 'N/A',
                 amount: 99,
                 date: new Date().toLocaleDateString(),
-                whatsappLink: 'https://chat.whatsapp.com/your-link',
+                whatsappLink: 'https://chat.whatsapp.com/GiS1Y8fURoJ2hxn0W55Uyj',
                 pdfLink: 'https://yourwebsite.com/downloads/guide.pdf'
             }), // Send the inline email template
         });
