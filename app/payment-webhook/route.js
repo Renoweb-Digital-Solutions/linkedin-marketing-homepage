@@ -1,36 +1,49 @@
 // app/api/payment-webhook/route.js
 import { NextResponse } from 'next/server';
-import { savePaymentData } from '@/utils/firebase';
+import { saveUserDataToFirebase } from '@/lib/firebase';
+import { sendConfirmationEmail } from '@/lib/email';
 
-export async function POST(request) {
+export async function POST(req) {
     try {
-        const webhookData = await request.json();
+        const payload = await req.json();
 
-        // Verify webhook signature (recommended for production)
-        // This is a simplified example - in production, you should verify
-        // the signature provided by Cashfree in the headers
+        // Verify the signature (implement this according to Cashfree docs)
+        // const isValid = verifyCashfreeSignature(payload, req.headers.get('x-webhook-signature'));
+        // if (!isValid) {
+        //   return NextResponse.json({ success: false, message: 'Invalid signature' }, { status: 400 });
+        // }
 
-        const { order_id, transaction_id, transaction_status, transaction_amount } = webhookData;
+        // Only process successful payments
+        if (payload.data.payment.payment_status === 'SUCCESS') {
+            // Get order data from Cashfree payload
+            const orderData = payload.data.order;
+            const customerData = payload.data.customer_details;
 
-        if (transaction_status === 'SUCCESS') {
-            // Save payment data to Firebase
-            await savePaymentData({
-                orderId: order_id,
-                transactionId: transaction_id,
-                amount: transaction_amount,
-                status: transaction_status,
+            // Format the data for Firebase and email
+            const userData = {
+                name: customerData.customer_name,
+                email: customerData.customer_email,
+                phone: customerData.customer_phone,
+                orderDetails: {
+                    order_id: orderData.order_id,
+                    order_amount: orderData.order_amount,
+                    payment_id: payload.data.payment.cf_payment_id,
+                },
                 timestamp: new Date().toISOString(),
-                receipt: webhookData.transaction_receipt || null,
-                // Additional data as needed
-            });
+            };
+
+            // Save to Firebase
+            await saveUserDataToFirebase(userData);
+
+            // Send confirmation email
+            await sendConfirmationEmail(userData);
+
+            return NextResponse.json({ success: true });
         }
 
-        return NextResponse.json({ success: true });
+        return NextResponse.json({ success: true, message: 'Webhook received but not processed' });
     } catch (error) {
         console.error('Error processing webhook:', error);
-        return NextResponse.json(
-            { error: error.message || 'Failed to process webhook' },
-            { status: 500 }
-        );
+        return NextResponse.json({ success: false, message: error.message }, { status: 500 });
     }
 }

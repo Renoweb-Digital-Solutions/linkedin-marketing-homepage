@@ -1,55 +1,31 @@
-// app/utils/emailService.js
-import nodemailer from 'nodemailer';
-import React from 'react';
-import { renderToStaticMarkup } from 'react-dom/server';
-import EmailTemplate from '@/components/EmailTemplate';
+// lib/email.js
+import PaymentConfirmationEmail from '@/components/emails/PaymentConfirmationEmail';
+import { Resend } from 'resend';
 
-// Configure email transporter
-// This example uses nodemailer with a service like SendGrid, Mailgun, etc.
-const transporter = nodemailer.createTransport({
-    host: process.env.EMAIL_HOST,
-    port: process.env.EMAIL_PORT,
-    secure: process.env.EMAIL_SECURE === 'true',
-    auth: {
-        user: process.env.EMAIL_USER,
-        pass: process.env.EMAIL_PASSWORD,
-    },
-});
+const resend = new Resend(process.env.NEXT_PUBLIC_RESEND_API_KEY);
 
-export const sendSuccessEmail = async (userData) => {
+export async function sendConfirmationEmail(userData) {
     try {
-        // Generate email content using React template
-        const emailContent = renderToStaticMarkup(
-            <EmailTemplate
-                name={userData.name}
-                orderId={userData.orderId}
-                amount={userData.amount}
-                date={userData.date}
-                transactionId={userData.transactionId}
-            />
-        );
+        const { name, email, orderDetails } = userData;
 
-        // Send email
-        const mailOptions = {
-            from: process.env.EMAIL_FROM,
-            to: userData.email,
-            subject: 'Registration Successful - Your Receipt',
-            html: emailContent,
-            attachments: [
-                // Include PDF resources as attachment
-                {
-                    filename: 'resources.pdf',
-                    path: './public/resources/resources.pdf',
-                    contentType: 'application/pdf',
-                },
-            ],
-        };
+        const data = await resend.emails.send({
+            from: 'LinkedIn Reno Masterclass gourab.renoweb.ceo@gmail.com',
+            to: "samareshmail679@gmail.com",
+            subject: 'Payment Confirmation - Your Registration is Complete!',
+            react: PaymentConfirmationEmail({
+                name,
+                email,
+                orderId: orderDetails?.order_id || 'N/A',
+                amount: orderDetails?.order_amount || 10,
+                date: new Date().toLocaleDateString(),
+                whatsappLink: 'https://chat.whatsapp.com/your-link',
+                pdfLink: 'https://yourwebsite.com/downloads/guide.pdf'
+            }),
+        });
 
-        const info = await transporter.sendMail(mailOptions);
-        console.log('Email sent: ', info.messageId);
-        return info;
+        return data;
     } catch (error) {
-        console.error('Error sending email: ', error);
+        console.error('Error sending email:', error);
         throw error;
     }
-};
+}

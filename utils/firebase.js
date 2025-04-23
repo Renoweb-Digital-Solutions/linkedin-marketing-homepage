@@ -1,5 +1,5 @@
 import { initializeApp } from "firebase/app";
-import { getAnalytics } from "firebase/analytics";
+import { getFirestore, collection, addDoc } from 'firebase/firestore';
 
 const firebaseConfig = {
     apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY,
@@ -8,7 +8,7 @@ const firebaseConfig = {
     storageBucket: process.env.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET,
     messagingSenderId: process.env.NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID,
     appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID,
-    measurementId: NEXT_PUBLIC_MEASUREMENT_ID
+    // measurementId: NEXT_PUBLIC_MEASUREMENT_ID
 };
 
 
@@ -16,48 +16,20 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 
-// Save payment data to Firestore
-export const savePaymentData = async (paymentData) => {
+export async function saveUserDataToFirebase(userData) {
     try {
-        // Add the registration data from session storage if available
-        let registrationData = {};
-        if (typeof window !== 'undefined') {
-            const storedData = sessionStorage.getItem('registrationData');
-            if (storedData) {
-                registrationData = JSON.parse(storedData);
-                // Clear the session storage after retrieving
-                sessionStorage.removeItem('registrationData');
-            }
-        }
-
-        // Combine payment data with registration data
-        const dataToSave = {
-            ...registrationData,
-            ...paymentData,
-            createdAt: serverTimestamp()
-        };
-
-        // Save to Firestore
-        const docRef = await addDoc(collection(db, 'payments'), dataToSave);
-        console.log('Document written with ID: ', docRef.id);
-        return docRef.id;
-    } catch (error) {
-        console.error('Error saving payment data: ', error);
-        throw error;
-    }
-};
-
-// Save user data to Firestore (can be called from success page)
-export const saveUserData = async (userData) => {
-    try {
-        const docRef = await addDoc(collection(db, 'users'), {
-            ...userData,
-            createdAt: serverTimestamp()
+        const docRef = await addDoc(collection(db, "paid-user-details"), {
+            name: userData.name,
+            email: userData.email,
+            phone: userData.phone,
+            orderId: userData.orderId,
+            timestamp: userData.timestamp || new Date().toISOString(),
+            paymentStatus: "success"
         });
-        console.log('User data saved with ID: ', docRef.id);
-        return docRef.id;
+
+        return docRef;
     } catch (error) {
-        console.error('Error saving user data: ', error);
+        console.error("Error saving to Firebase:", error);
         throw error;
     }
-};
+}

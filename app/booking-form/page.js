@@ -3,27 +3,16 @@ import Script from 'next/script';
 import React, { useState, useEffect } from 'react';
 import { load } from '@cashfreepayments/cashfree-js';
 
+
 const RegistrationForm = () => {
     const [formData, setFormData] = useState({ name: '', email: '', phone: '' });
     const [errors, setErrors] = useState({});
     const [isPaymentSuccess, setIsPaymentSuccess] = useState(false);
     const [paymentSessionId, setPaymentSessionId] = useState("");
 
-    // useEffect(() => {
-    //     // Load Cashfree JS SDK
-    //     const script = document.createElement('script');
-    //     script.src = "https://sdk.cashfree.com/js/ui/2.0.0/cashfree.sandbox.js";
-    //     script.async = true;
-    //     document.body.appendChild(script);
-
-    //     return () => {
-    //         document.body.removeChild(script);
-    //     };
-    // }, []);
-
     var initializeSDK = async function () {
-        cashfree = await load({
-            mode: "SANDBOX"
+        let cashfree = await load({
+            mode: "sandbox"
         });
         return cashfree
     };
@@ -78,6 +67,15 @@ const RegistrationForm = () => {
             }
 
             // Store payment session ID and initiate payment
+            localStorage.setItem("paymentData", JSON.stringify({
+                paymentSessionId: data.data.payment_session_id,
+                orderId: `order_${new Date().getTime()}`,
+                customerId: `cust_${new Date().getTime()}_${formData.name}`,
+                name: formData.name,
+                email: formData.email,
+                phone: formData.phone
+            }));
+
             setPaymentSessionId(data.data.payment_session_id);
             initiatePayment(data.data.payment_session_id);
         } catch (err) {
@@ -93,6 +91,8 @@ const RegistrationForm = () => {
         const checkoutOptions = {
             paymentSessionId: sessionId,
             redirectTarget: "_self",  // Redirects to the target URL after payment
+
+
         };
         console.log("Starting checkout with options:", checkoutOptions);
         cashfree.checkout(checkoutOptions);
