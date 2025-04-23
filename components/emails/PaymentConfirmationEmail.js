@@ -14,6 +14,7 @@ import {
     Text,
 } from '@react-email/components';
 import * as React from 'react';
+// import { email_logo } from "../../public/email_logo.png";
 
 export const PaymentConfirmationEmail = ({
     name,
@@ -30,13 +31,13 @@ export const PaymentConfirmationEmail = ({
             <Preview>Thank you for your payment! Your registration is complete.</Preview>
             <Body style={main}>
                 <Container style={container}>
-                    <Img
-                        src={`https://yourwebsite.com/logo.png`}
-                        width="150"
-                        height="50"
+                    {/* <Img
+                        src={email_logo}
+                        width="300"
+                        height="250"
                         alt="Your Logo"
                         style={logo}
-                    />
+                    /> */}
 
                     <Heading style={heading}>Payment Successful!</Heading>
 
@@ -69,18 +70,14 @@ export const PaymentConfirmationEmail = ({
                     </Text>
 
                     <Button
-                        pX={20}
-                        pY={12}
-                        style={whatsappButton}
+                        style={{ ...whatsappButton, padding: '12px 20px' }}
                         href={whatsappLink}
                     >
                         Join WhatsApp Community
                     </Button>
 
                     <Button
-                        pX={20}
-                        pY={12}
-                        style={pdfButton}
+                        style={{ ...pdfButton, padding: '12px 20px' }}
                         href={pdfLink}
                     >
                         Download Free Resources
@@ -110,7 +107,7 @@ const main = {
 const container = {
     backgroundColor: '#ffffff',
     margin: '0 auto',
-    padding: '20px',
+    padding: '10px',
     maxWidth: '600px',
     borderRadius: '8px',
     boxShadow: '0 2px 8px rgba(0, 0, 0, 0.05)',
@@ -126,7 +123,7 @@ const heading = {
     fontSize: '24px',
     fontWeight: '700',
     textAlign: 'center',
-    margin: '30px 0',
+    margin: '15px 0',
     color: '#14B8A6', // Teal color
 };
 
@@ -167,6 +164,7 @@ const whatsappButton = {
     textAlign: 'center',
     display: 'block',
     marginVertical: '12px',
+    margin: "10px 0"
 };
 
 const pdfButton = {
@@ -178,6 +176,7 @@ const pdfButton = {
     textAlign: 'center',
     display: 'block',
     marginVertical: '12px',
+    margin: "10px 0"
 };
 
 const hr = {
