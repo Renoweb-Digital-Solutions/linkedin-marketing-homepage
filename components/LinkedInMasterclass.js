@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 export default function LinkedInMasterclass() {
     return (
         <div className="w-full bg-[#fffbef] py-16 px-4 mt-20">
@@ -74,9 +76,9 @@ export default function LinkedInMasterclass() {
                     </div>
 
                     <div className="mt-10">
-                        <button className="bg-[#003fb9] hover:bg-[#2768e5] text-white font-bold py-4 px-8 rounded-full shadow-lg transition duration-300 transform hover:scale-105">
+                        <Link href="/booking-form" className="bg-[#003fb9] hover:bg-[#2768e5] text-white font-bold py-4 px-8 rounded-full shadow-lg transition duration-300 transform hover:scale-105">
                             Reserve Your Spot Now
-                        </button>
+                        </Link>
                         <p className="text-sm text-gray-500 mt-4">Limited seats available for focused attention</p>
                     </div>
                 </div>
