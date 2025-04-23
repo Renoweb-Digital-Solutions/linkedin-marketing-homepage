@@ -105,8 +105,8 @@ export default function PaymentSuccess() {
                         </a>
 
                         <a
-                            href="/downloads/guide.pdf"
-                            download
+                            href="https://docs.google.com/document/d/1cWZ85Dlsec4DNwgUASVUIG0nvTnr372L/edit?usp=drivesdk&ouid=115008977691876692364&rtpof=true&sd=true"
+                            target='_blank'
                             className="w-full bg-secondary-blue hover:bg-primary-blue text-white font-bold py-3 px-6 rounded-lg transition duration-300 ease-in-out flex items-center justify-center"
                         >
                             <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">

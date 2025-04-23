@@ -55,7 +55,7 @@ export async function POST(req) {
                 amount: 99,
                 date: new Date().toLocaleDateString(),
                 whatsappLink: 'https://chat.whatsapp.com/GiS1Y8fURoJ2hxn0W55Uyj',
-                pdfLink: 'https://yourwebsite.com/downloads/guide.pdf'
+                pdfLink: 'https://docs.google.com/document/d/1cWZ85Dlsec4DNwgUASVUIG0nvTnr372L/edit?usp=drivesdk&ouid=115008977691876692364&rtpof=true&sd=true'
             }), // Send the inline email template
         });
 
