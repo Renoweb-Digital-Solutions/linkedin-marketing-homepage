@@ -8,6 +8,7 @@ import { sendConfirmationEmail } from '@/utils/emailService';
 export default function PaymentSuccess() {
     const [userData, setUserData] = useState(null);
     const [isLoading, setIsLoading] = useState(true);
+    console.log("rendered")
 
     useEffect(() => {
         // Get payment data from localStorage
@@ -22,7 +23,14 @@ export default function PaymentSuccess() {
                 .then(docRef => {
                     console.log("Document saved with ID: ", docRef.id);
                     // Send confirmation email
-                    return sendConfirmationEmail(parsedData);
+                    // return sendConfirmationEmail(parsedData);
+                    return fetch('/send-email', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify(parsedData),
+                    });
                 })
                 .then(() => {
                     console.log("Email sent successfully");
@@ -78,7 +86,7 @@ export default function PaymentSuccess() {
                     <div className="p-4 bg-green-50 rounded-lg border border-green-200">
                         <h3 className="font-semibold text-primary-blue mb-2">Receipt Details</h3>
                         <p className="text-sm text-gray-700">Order ID: {userData?.orderId || "N/A"}</p>
-                        <p className="text-sm text-gray-700">Amount: ₹{userData?.orderDetails?.order_amount || 10}.00</p>
+                        <p className="text-sm text-gray-700">Amount: ₹{99}.00</p>
                         <p className="text-sm text-gray-700">Date: {new Date().toLocaleDateString()}</p>
                     </div>
 

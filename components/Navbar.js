@@ -41,7 +41,7 @@ const Navbar = () => {
                 </div>
 
                 <div className='hidden md:block my-auto'>
-                    <button className='bg-primary-blue text-[#fffbef] text-xl py-2 px-5 rounded-xl'><a href="#Pricing">Book your Seat</a></button>
+                    <button className='bg-primary-blue text-[#fffbef] text-xl py-2 px-5 rounded-xl'><Link href="/booking-form" >Book your Seat</Link></button>
                 </div>
             </div>
 
@@ -58,7 +58,7 @@ const Navbar = () => {
                     <p className='cursor-pointer hover:text-[#3877F0] duration-300 ease-in p-4'>Resources</p>
                     <p className='cursor-pointer hover:text-[#3877F0] duration-300 ease-in p-4' onClick={() => setIsMenuOpen(false)}><Link href="/contact-us">Contact Us</Link></p>
                     <div className='p-4'>
-                        <button className='bg-primary-blue text-[#fffbef] text-xl py-2 px-5 rounded-xl'><a href="#Pricing" onClick={() => setIsMenuOpen(false)}>Book your Seat</a></button>
+                        <button className='bg-primary-blue text-[#fffbef] text-xl py-2 px-5 rounded-xl'><Link href="/booking-form" >Book your Seat</Link></button>
                     </div>
                 </div>
             </div>
