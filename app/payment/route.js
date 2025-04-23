@@ -25,7 +25,7 @@ export async function POST(req,) {
                 "customer_email": email,
             },
             "order_meta": {
-                "return_url": `https://www.linkedinrenowebmasterclass.com//payment-success`,  // Redirect URL after payment
+                "return_url": `https://www.linkedinrenowebmasterclass.com/payment-success`,  // Redirect URL after payment
             },
         };
 
