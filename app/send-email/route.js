@@ -45,7 +45,7 @@ export async function POST(req) {
         const { name, email, orderId } = body;
         console.log(name, email, orderId);
         const { data, error } = await resend.emails.send({
-            from: 'gourab.renoweb.ceo@gmail.com',
+            from: 'renowebds@gmail.com',
             to: email,
             subject: 'Payment Confirmation - Your Registration is Complete!',
             react: PaymentConfirmationEmail({
