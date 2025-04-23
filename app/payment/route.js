@@ -7,15 +7,15 @@ export async function POST(req,) {
     try {
 
         // Set Cashfree credentials from environment variables
-        Cashfree.XClientId = process.env.NEXT_PUBLIC_CASHFREE_APP_ID;
-        Cashfree.XClientSecret = process.env.NEXT_PUBLIC_CASHFREE_SECRET_KEY;
-        Cashfree.XEnvironment = Cashfree.Environment.SANDBOX;
+        Cashfree.XClientId = process.env.CASHFREE_APP_ID;
+        Cashfree.XClientSecret = process.env.CASHFREE_SECRET_KEY;
+        Cashfree.XEnvironment = Cashfree.Environment.PRODUCTION;
         // var cashfree = new Cashfree(Cashfree.SANDBOX, "TEST1057585168888bd277e9b119214115857501", "cfsk_ma_test_fac3a960754e52ed73e9454643943771_590c0ada");
 
         const orderAmount = parseFloat(process.env.ORDER_AMOUNT || "99.0");
         // Configure order request
         const request = {
-            "order_amount": orderAmount,
+            "order_amount": 1.00,
             "order_currency": "INR",
             "order_id": order_id,
             customer_details: {

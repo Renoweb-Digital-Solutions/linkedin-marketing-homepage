@@ -12,7 +12,7 @@ const RegistrationForm = () => {
 
     var initializeSDK = async function () {
         let cashfree = await load({
-            mode: "sandbox"
+            mode: "production"
         });
         return cashfree
     };
