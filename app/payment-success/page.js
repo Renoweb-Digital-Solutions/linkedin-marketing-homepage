@@ -11,6 +11,26 @@ export default function PaymentSuccess() {
     console.log("rendered")
 
     useEffect(() => {
+        // Inject Meta Pixel
+        !(function (f, b, e, v, n, t, s) {
+            if (f.fbq) return;
+            n = f.fbq = function () {
+                n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments);
+            };
+            if (!f._fbq) f._fbq = n;
+            n.push = n;
+            n.loaded = true;
+            n.version = '2.0';
+            n.queue = [];
+            t = b.createElement(e);
+            t.async = true;
+            t.src = v;
+            s = b.getElementsByTagName(e)[0];
+            s.parentNode.insertBefore(t, s);
+        })(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
+
+        window.fbq('init', '1817436705724274');
+        window.fbq('track', 'Purchase');
         // Get payment data from localStorage
         const storedData = localStorage.getItem('paymentData');
         console.log("Stored data:", storedData);
@@ -70,6 +90,10 @@ export default function PaymentSuccess() {
 
     return (
         <div className="min-h-screen flex items-center justify-center bg-primary-color p-4">
+            <noscript>
+                <img height="1" width="1" style={{ display: 'none' }} src="https://www.facebook.com/tr?id=1817436705724274&ev=PageView&noscript=1" />
+            </noscript>
+
             <div className="w-full max-w-md p-8 rounded-lg shadow-lg bg-white text-center">
                 <div className="flex justify-center mb-6">
                     <div className="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center">
@@ -113,6 +137,23 @@ export default function PaymentSuccess() {
                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
                             </svg>
                             Download Free Resources
+                        </a>
+
+                        <a
+                            href="https://us06web.zoom.us/meeting/register/nQwCKdqASW6BSGn6MIoVPg"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="w-full bg-blue-500 hover:bg-blue-600 text-white font-bold py-3 px-6 rounded-lg transition duration-300 ease-in-out flex items-center justify-center mt-3"
+                        >
+                            <svg
+                                xmlns="http://www.w3.org/2000/svg"
+                                className="h-5 w-5 mr-2"
+                                viewBox="0 0 24 24"
+                                fill="currentColor"
+                            >
+                                <path d="M9 3.75v16.5a.75.75 0 001.5 0V3.75a.75.75 0 00-1.5 0zm6.75 12.75v3.75a.75.75 0 01-1.5 0v-3.75a.75.75 0 011.5 0zm-9-6.75v10.5a.75.75 0 01-1.5 0V9.75a.75.75 0 011.5 0zm12 0v10.5a.75.75 0 01-1.5 0V9.75a.75.75 0 011.5 0z" />
+                            </svg>
+                            Register for Zoom Meeting
                         </a>
 
                         <Link

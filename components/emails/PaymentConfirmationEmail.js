@@ -77,6 +77,13 @@ export const PaymentConfirmationEmail = ({
                     </Button>
 
                     <Button
+                        style={zoomButton}
+                        href="https://us06web.zoom.us/meeting/register/nQwCKdqASW6BSGn6MIoVPg"
+                    >
+                        Register for the masterclass
+                    </Button>
+
+                    <Button
                         style={{ ...pdfButton, padding: '12px 20px' }}
                         href={pdfLink}
                     >
@@ -190,5 +197,18 @@ const footer = {
     textAlign: 'center',
     margin: '8px 0',
 };
+
+const zoomButton = {
+    backgroundColor: '#2D8CFF',
+    borderRadius: '4px',
+    color: '#fff',
+    fontWeight: '600',
+    textDecoration: 'none',
+    textAlign: 'center',
+    display: 'block',
+    marginVertical: '12px',
+    margin: "10px 0",
+    padding: '12px 20px'
+}
 
 export default PaymentConfirmationEmail;
