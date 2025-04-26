@@ -8,7 +8,6 @@ import { sendConfirmationEmail } from '@/utils/emailService';
 export default function PaymentSuccess() {
     const [userData, setUserData] = useState(null);
     const [isLoading, setIsLoading] = useState(true);
-    console.log("rendered")
 
     useEffect(() => {
         // Inject Meta Pixel
@@ -33,7 +32,6 @@ export default function PaymentSuccess() {
         window.fbq('track', 'Purchase');
         // Get payment data from localStorage
         const storedData = localStorage.getItem('paymentData');
-        console.log("Stored data:", storedData);
         if (storedData) {
             const parsedData = JSON.parse(storedData);
             setUserData(parsedData);
@@ -41,7 +39,6 @@ export default function PaymentSuccess() {
             // Save to Firebase
             saveUserDataToFirebase(parsedData)
                 .then(docRef => {
-                    console.log("Document saved with ID: ", docRef.id);
                     // Send confirmation email
                     // return sendConfirmationEmail(parsedData);
                     return fetch('/send-email', {

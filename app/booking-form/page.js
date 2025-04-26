@@ -94,7 +94,6 @@ const RegistrationForm = () => {
 
 
         };
-        console.log("Starting checkout with options:", checkoutOptions);
         cashfree.checkout(checkoutOptions);
     };
 

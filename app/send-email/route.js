@@ -43,7 +43,6 @@ export async function POST(req) {
     try {
         const body = await req.json();
         const { name, email, orderId } = body;
-        console.log(name, email, orderId);
         const { data, error } = await resend.emails.send({
             from: 'gourab@linkedinrenowebmasterclass.com',
             to: email,

@@ -48,7 +48,6 @@ export const initPayment = async (paymentDetails) => {
                 window.location.href = `/booking-form/success?orderId=${paymentDetails.orderId}&txStatus=SUCCESS&txId=${data.referenceId}`;
             },
             onFailure: function (data) {
-                console.log('Payment failed:', data);
                 alert('Payment failed. Please try again.');
                 window.location.href = `/booking-form?error=payment-failed`;
             },
