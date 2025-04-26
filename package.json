@@ -13,6 +13,7 @@
     "@react-email/components": "^0.0.36",
     "cashfree-pg": "^4.3.10",
     "firebase": "^11.6.0",
+    "motion": "^12.9.2",
     "next": "15.2.4",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
