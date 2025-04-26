@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 import Image from "next/image";
 import { useRef, useEffect, useState } from "react";
 
-const InfiniteSlider = ({ images }) => {
+const InfiniteSlider = ({ images, speed, small }) => {
     const [width, setWidth] = useState(0);
     const containerRef = useRef(null);
 
@@ -29,18 +29,18 @@ const InfiniteSlider = ({ images }) => {
                 transition={{
                     repeat: Infinity,
                     repeatType: "loop",
-                    duration: 50,
+                    duration: speed || 50,
                     ease: "linear",
                 }}
                 ref={containerRef}
             >
                 {[...images, ...images].map((src, index) => (
                     <Image
-                        width={300}
-                        height={300}
+                        width={small ? 200 : 300}
+                        height={small ? 200 : 300}
                         key={index}
                         src={src}
-                        className="w-7/12 md:w-[9/12] h-70 md:h-90 object-cover rounded-2xl"
+                        className={`w-7/12 md:w-[9/12]  object-cover rounded-2xl ${small ? "h-20 md:h-50" : "h-70 md:h-90"} `}
                         alt={`slide-${index}`}
                     />
                 ))}

@@ -1,24 +1,33 @@
 import Head from "next/head";
 import Headings from "./shared/Headings";
+import InfiniteSlider from "./shared/InfiniteSlider";
 
+const testimonials = [
+    {
+        quote: "We went from 2 DMs a month to 11 high-quality inbound leads in just 3 weeks. That too without selling anything directly.",
+        author: "Megha",
+        role: "B2B Agency Founder"
+    },
+    {
+        quote: "This is the ONLY training that respects a founder's brain. It gave me real clarity, fast.",
+        author: "Varun",
+        role: "SaaS Founder"
+    },
+    {
+        quote: "The Gravity System changed everything. I used to overthink comments. Now I use them to build leads + authority.",
+        author: "Shweta",
+        role: "LinkedIn Coach + Tech CEO"
+    }
+];
+
+const testimonialImages = [
+    "/testimonials/testimonial_1.png",
+    "/testimonials/testimonial_2.png",
+    "/testimonials/testimonial_3.png",
+    "/testimonials/testimonial_4.png",
+    "/testimonials/testimonial_5.png",
+]
 export default function Testimonials() {
-    const testimonials = [
-        {
-            quote: "We went from 2 DMs a month to 11 high-quality inbound leads in just 3 weeks. That too without selling anything directly.",
-            author: "Megha",
-            role: "B2B Agency Founder"
-        },
-        {
-            quote: "This is the ONLY training that respects a founder's brain. It gave me real clarity, fast.",
-            author: "Varun",
-            role: "SaaS Founder"
-        },
-        {
-            quote: "The Gravity System changed everything. I used to overthink comments. Now I use them to build leads + authority.",
-            author: "Shweta",
-            role: "LinkedIn Coach + Tech CEO"
-        }
-    ];
 
     return (
         <>
@@ -52,6 +61,9 @@ export default function Testimonials() {
                             </div>
                         ))}
                     </div>
+                </div>
+                <div className="my-10">
+                    <InfiniteSlider images={testimonialImages} speed={20} small={true} />
                 </div>
             </div>
 
